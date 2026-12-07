@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FreightScout — Logistics &amp; Facility Intelligence Map</title>
+  <title>FreightScout — Shipper &amp; Load Opportunity Map</title>
   <style>
     :root {
       --bg-base: #0b0f17;
@@ -51,7 +51,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Drop-Down Toast Bar */
+    /* Non-Blocking Drop-Down Toast Container */
     #toast-container {
       position: fixed;
       top: 14px;
@@ -150,9 +150,7 @@
       color: var(--text-secondary);
     }
 
-    .field-group {
-      margin-bottom: 14px;
-    }
+    .field-group { margin-bottom: 14px; }
 
     .field-label {
       display: block;
@@ -174,14 +172,8 @@
       transition: border-color 0.15s ease;
     }
 
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { min-height: 84px; resize: vertical; }
 
     .btn {
       display: inline-flex;
@@ -199,15 +191,8 @@
       text-decoration: none;
     }
 
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #06101f;
-    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #06101f; }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 
     .btn-secondary {
@@ -235,11 +220,7 @@
     .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.24); }
 
     .btn-full { width: 100%; }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
 
     .auth-divider {
       display: flex;
@@ -251,7 +232,6 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
-
     .auth-divider::before, .auth-divider::after {
       content: "";
       flex: 1;
@@ -312,11 +292,7 @@
       max-width: 420px;
     }
 
-    .jump-input-wrap {
-      position: relative;
-      flex: 1;
-    }
-
+    .jump-input-wrap { position: relative; flex: 1; }
     .jump-input-wrap svg {
       position: absolute;
       left: 10px;
@@ -325,11 +301,7 @@
       color: var(--text-muted);
       pointer-events: none;
     }
-
-    .jump-input-wrap .input {
-      padding-left: 34px;
-      height: 36px;
-    }
+    .jump-input-wrap .input { padding-left: 34px; height: 36px; }
 
     .top-actions {
       display: flex;
@@ -349,10 +321,9 @@
       font-size: 11px;
       color: var(--text-secondary);
     }
-
     .quota-pill strong { color: var(--text-primary); }
 
-    /* Filter Strip */
+    /* Shipper Category Strip */
     .filter-bar {
       background: rgba(17, 24, 39, 0.96);
       border-bottom: 1px solid var(--border);
@@ -381,12 +352,7 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-
-    .cat-chip:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
-
+    .cat-chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
     .cat-chip.active {
       background: var(--accent-soft);
       border-color: var(--accent);
@@ -401,7 +367,7 @@
     }
 
     .custom-kw-input {
-      width: 190px;
+      width: 210px;
       height: 30px;
       padding: 4px 10px;
       font-size: 12px;
@@ -417,7 +383,6 @@
       overflow: hidden;
     }
 
-    /* Left Sidebar (List & Saved CRM) */
     .sidebar {
       width: var(--sidebar-w);
       background: var(--bg-surface);
@@ -428,10 +393,7 @@
       transition: transform 0.25s ease;
       flex-shrink: 0;
     }
-
-    .sidebar.collapsed {
-      display: none;
-    }
+    .sidebar.collapsed { display: none; }
 
     .sidebar-tabs {
       display: grid;
@@ -453,7 +415,6 @@
       justify-content: center;
       gap: 6px;
     }
-
     .tab-btn.active {
       color: var(--accent);
       border-bottom-color: var(--accent);
@@ -494,12 +455,7 @@
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
-
-    .facility-card:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
-
+    .facility-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
     .facility-card.selected {
       border-color: var(--accent);
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
@@ -512,27 +468,9 @@
       gap: 8px;
       margin-bottom: 4px;
     }
-
-    .card-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .card-addr {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .card-name { font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .card-addr { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.35; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .pill {
       display: inline-flex;
@@ -546,19 +484,21 @@
       border: 1px solid var(--border);
       color: var(--text-secondary);
     }
-
     .pill.enriched {
       background: var(--green-soft);
       border-color: rgba(34, 197, 94, 0.35);
       color: #86efac;
     }
-
     .pill.saved {
       background: var(--amber-soft);
       border-color: rgba(245, 158, 11, 0.35);
       color: #fcd34d;
     }
-
+    .pill.equip {
+      background: var(--purple-soft);
+      border-color: rgba(168, 85, 247, 0.38);
+      color: #d8b4fe;
+    }
     .pill.status-active {
       background: var(--accent-soft);
       border-color: rgba(56, 189, 248, 0.35);
@@ -572,24 +512,16 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .empty-state svg { color: var(--text-muted); margin-bottom: 10px; }
 
-    .empty-state svg {
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    /* Map Container */
+    /* Map Canvas */
     .map-stage {
       position: relative;
       flex: 1;
       height: 100%;
       background: #0d1320;
     }
-
-    #map {
-      width: 100%;
-      height: 100%;
-    }
+    #map { width: 100%; height: 100%; }
 
     .map-floating-top {
       position: absolute;
@@ -617,12 +549,7 @@
       box-shadow: var(--shadow-lg);
       transition: transform 0.15s ease, background 0.15s ease;
     }
-
-    .search-area-btn:hover:not(:disabled) {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
+    .search-area-btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
     .search-area-btn.hidden { display: none; }
 
     .load-more-btn {
@@ -659,20 +586,15 @@
       line-height: 1.5;
       font-size: 13px;
     }
+    .setup-box h3 { color: var(--amber); margin-bottom: 8px; font-size: 15px; }
 
-    .setup-box h3 {
-      color: var(--amber);
-      margin-bottom: 8px;
-      font-size: 15px;
-    }
-
-    /* Slide-Over Detail & Enrichment Drawer */
+    /* Inspection Drawer */
     .drawer {
       position: absolute;
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(100%, 440px);
+      width: min(100%, 450px);
       background: var(--bg-surface);
       border-left: 1px solid var(--border);
       z-index: 25;
@@ -682,10 +604,7 @@
       transform: translateX(100%);
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
+    .drawer.open { transform: translateX(0); }
 
     .drawer-header {
       padding: 16px;
@@ -696,13 +615,7 @@
       gap: 12px;
       flex-shrink: 0;
     }
-
-    .drawer-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
+    .drawer-title { font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
 
     .icon-btn {
       width: 32px;
@@ -716,11 +629,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
-    .icon-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
+    .icon-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
 
     .drawer-body {
       flex: 1;
@@ -757,6 +666,15 @@
       gap: 6px;
     }
 
+    .sub-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12px 0 6px;
+    }
+
     .info-row {
       display: flex;
       align-items: flex-start;
@@ -766,18 +684,9 @@
       border-bottom: 1px solid rgba(38, 50, 72, 0.7);
       font-size: 13px;
     }
-
     .info-row:last-child { border-bottom: none; }
-
-    .info-val {
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .info-val a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .info-val { color: var(--text-primary); word-break: break-word; }
+    .info-val a { color: var(--accent); text-decoration: none; }
     .info-val a:hover { text-decoration: underline; }
 
     .contact-item {
@@ -791,53 +700,37 @@
       border: 1px solid var(--border);
       margin-bottom: 6px;
     }
-
     .contact-item:last-child { margin-bottom: 0; }
+    .contact-main { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .contact-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .contact-actions { display: flex; gap: 5px; flex-shrink: 0; }
 
-    .contact-main {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .contact-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .contact-actions {
+    .signal-list {
+      list-style: none;
       display: flex;
-      gap: 5px;
-      flex-shrink: 0;
+      flex-direction: column;
+      gap: 6px;
     }
-
-    .fmcsa-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .fmcsa-stat {
+    .signal-list li {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-primary);
       background: var(--bg-base);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 10px;
     }
 
-    .fmcsa-stat-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
+    .source-link {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 10px;
+      margin-bottom: 4px;
     }
-
-    .fmcsa-stat-val {
-      font-size: 14px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
+    .source-link:hover { text-decoration: underline; }
 
     .review-card {
       background: var(--bg-base);
@@ -849,7 +742,6 @@
       line-height: 1.45;
       color: var(--text-secondary);
     }
-
     .review-head {
       display: flex;
       justify-content: space-between;
@@ -874,10 +766,7 @@
       animation: spin 0.7s linear infinite;
       display: inline-block;
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .hours-list {
       margin-top: 6px;
@@ -888,7 +777,6 @@
       line-height: 1.55;
     }
 
-    /* Mobile Responsive */
     @media (max-width: 820px) {
       .quota-pill, .top-brand span { display: none; }
       .sidebar {
@@ -899,13 +787,12 @@
         width: min(88vw, 360px);
         box-shadow: var(--shadow-lg);
       }
-      .custom-kw-input { width: 140px; }
+      .custom-kw-input { width: 150px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Non-blocking Drop-Down Toast Container -->
   <div id="toast-container" aria-live="polite"></div>
 
   <!-- Firebase Auth Gate -->
@@ -913,18 +800,18 @@
     <div class="auth-card">
       <div class="brand-row">
         <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><path d="M14 17h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <div>
           <div class="brand-title">FreightScout</div>
-          <div class="brand-sub">Distribution, Warehouse &amp; Carrier Intelligence</div>
+          <div class="brand-sub">Direct Shipper &amp; Load Opportunity Map</div>
         </div>
       </div>
 
       <form id="auth-form">
         <div class="field-group">
           <label class="field-label" for="auth-email">Email</label>
-          <input class="input" id="auth-email" type="email" required autocomplete="email" placeholder="dispatch@company.com" />
+          <input class="input" id="auth-email" type="email" required autocomplete="email" placeholder="you@company.com" />
         </div>
         <div class="field-group">
           <label class="field-label" for="auth-password">Password</label>
@@ -947,7 +834,7 @@
     </div>
   </div>
 
-  <!-- Main Application Shell -->
+  <!-- Main Workspace Shell -->
   <div id="app-shell">
     <header class="top-bar">
       <button type="button" id="toggle-sidebar-btn" class="icon-btn" title="Toggle List View">
@@ -955,14 +842,14 @@
       </button>
 
       <div class="top-brand">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         <span>FreightScout</span>
       </div>
 
       <form class="jump-form" id="jump-form">
         <div class="jump-input-wrap">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input class="input" id="jump-input" type="text" placeholder="Jump to city, ZIP, or interstate (e.g. Omaha, NE)" />
+          <input class="input" id="jump-input" type="text" placeholder="Jump to city, ZIP, or corridor (e.g. Omaha, NE)" />
         </div>
         <button type="submit" class="btn btn-secondary btn-sm">Go</button>
       </form>
@@ -978,7 +865,7 @@
       </div>
     </header>
 
-    <!-- Category Filter Strip -->
+    <!-- Shipper & Load-Source Category Strip -->
     <div class="filter-bar" id="category-bar">
       <button type="button" class="cat-chip active" data-cat="distribution">
         <span class="cat-dot" style="background:#38bdf8"></span>Distribution Centers
@@ -986,35 +873,34 @@
       <button type="button" class="cat-chip" data-cat="warehouse">
         <span class="cat-dot" style="background:#22c55e"></span>Warehouses
       </button>
-      <button type="button" class="cat-chip" data-cat="trucking">
-        <span class="cat-dot" style="background:#f59e0b"></span>Trucking &amp; Carriers
+      <button type="button" class="cat-chip" data-cat="manufacturing">
+        <span class="cat-dot" style="background:#f59e0b"></span>Manufacturing Plants
       </button>
       <button type="button" class="cat-chip" data-cat="cold_storage">
-        <span class="cat-dot" style="background:#06b6d4"></span>Cold Storage
+        <span class="cat-dot" style="background:#06b6d4"></span>Cold Storage &amp; Food
+      </button>
+      <button type="button" class="cat-chip" data-cat="wholesale">
+        <span class="cat-dot" style="background:#f43f5e"></span>Wholesale &amp; Supply
       </button>
       <button type="button" class="cat-chip" data-cat="cross_dock">
-        <span class="cat-dot" style="background:#a855f7"></span>3PL &amp; Cross-Dock
+        <span class="cat-dot" style="background:#a855f7"></span>3PL &amp; Fulfillment
       </button>
-      <button type="button" class="cat-chip" data-cat="broker">
-        <span class="cat-dot" style="background:#f43f5e"></span>Freight Brokers
-      </button>
-      <input class="input custom-kw-input" id="custom-keyword" type="text" placeholder="Custom keyword (optional)" />
+      <input class="input custom-kw-input" id="custom-keyword" type="text" placeholder="Custom search (e.g. steel mill, lumber)" />
     </div>
 
     <main class="workspace">
-      <!-- Left Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-tabs">
           <button type="button" class="tab-btn active" data-tab="results">
             Map Results <span class="badge-count" id="results-count">0</span>
           </button>
           <button type="button" class="tab-btn" data-tab="saved">
-            Saved CRM <span class="badge-count" id="saved-count">0</span>
+            Saved Leads <span class="badge-count" id="saved-count">0</span>
           </button>
         </div>
 
         <div class="sidebar-subbar" id="results-subbar">
-          <input class="input" id="filter-results-input" type="text" placeholder="Filter visible results..." style="height:32px;font-size:12px;" />
+          <input class="input" id="filter-results-input" type="text" placeholder="Filter visible shippers..." style="height:32px;font-size:12px;" />
         </div>
 
         <div class="sidebar-subbar" id="saved-subbar" style="display:none;">
@@ -1024,7 +910,7 @@
             <option value="Researching">Researching</option>
             <option value="Called">Called</option>
             <option value="Emailed">Emailed</option>
-            <option value="Active">Active</option>
+            <option value="Active">Active Shipper</option>
           </select>
           <button type="button" id="export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
         </div>
@@ -1032,12 +918,11 @@
         <div class="list-scroll" id="list-container">
           <div class="empty-state">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <div>Pan or zoom to any industrial corridor and click <strong>Search This Area</strong> to pull facilities.</div>
+            <div>Pan or zoom to any industrial corridor and click <strong>Search This Area</strong> to find shippers and load opportunities.</div>
           </div>
         </div>
       </aside>
 
-      <!-- Map Canvas -->
       <section class="map-stage">
         <div class="map-floating-top">
           <button type="button" id="search-area-btn" class="search-area-btn">
@@ -1050,17 +935,17 @@
         <div id="setup-warning" class="setup-warning hidden">
           <div class="setup-box">
             <h3>Configuration Required</h3>
-            <p>Paste your Firebase config and restricted Google Maps JavaScript API key into <code>APP_CONFIG</code> at the top of <code>public/index.html</code>, then reload the page.</p>
+            <p>Paste your <strong>freight scout</strong> Firebase config values and your restricted <strong>FreightScout Frontend Map</strong> API key into <code>APP_CONFIG</code> at the top of <code>public/index.html</code>, save, and redeploy.</p>
           </div>
         </div>
 
         <div id="map"></div>
 
-        <!-- Slide-Over Inspection Drawer -->
+        <!-- Slide-Over Shipper Detail & AI Opportunity Drawer -->
         <aside class="drawer" id="detail-drawer" aria-hidden="true">
           <div class="drawer-header">
             <div>
-              <div class="drawer-title" id="drawer-name">Facility Name</div>
+              <div class="drawer-title" id="drawer-name">Shipper Name</div>
               <div class="card-meta" id="drawer-badges"></div>
             </div>
             <button type="button" id="close-drawer-btn" class="icon-btn" title="Close">
@@ -1074,7 +959,6 @@
     </main>
   </div>
 
-  <!-- Google Maps MarkerClusterer CDN -->
   <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
 
   <script type="module">
@@ -1108,38 +992,35 @@
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 
     // =========================================================================
-    // CONFIGURATION — PASTE YOUR EXISTING FIREBASE & FRONTEND MAPS KEY HERE
+    // CONFIGURATION — PASTE YOUR FREIGHT SCOUT FIREBASE & FRONTEND MAPS KEY
     // =========================================================================
     const APP_CONFIG = {
       firebaseConfig: {
         apiKey: "PASTE_FIREBASE_WEB_API_KEY",
-        authDomain: "roadsidehero-104ea.firebaseapp.com",
-        projectId: "roadsidehero-104ea",
-        storageBucket: "roadsidehero-104ea.firebasestorage.app",
+        authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+        projectId: "PASTE_PROJECT_ID",
+        storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
         messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
         appId: "PASTE_FIREBASE_APP_ID"
       },
-      // Restricted Frontend Google Maps JS API Key (HTTP Referrer restricted)
+      // Your FreightScout Frontend Map Key (Maps JS API + Geocoding API)
       googleMapsApiKey: "PASTE_FRONTEND_MAPS_API_KEY",
-      // Optional: Create a Dark Mode Map ID in Google Cloud Console -> Map Management
-      // Leave empty "" to automatically use the built-in dark JSON style fallback
+      // Optional Dark Mode Map ID (leave "" to use built-in dark style)
       googleMapId: "",
-      // Optional: Paste your reCAPTCHA Enterprise Site Key after enabling App Check
+      // Optional reCAPTCHA Enterprise Site Key after enabling App Check
       appCheckSiteKey: "",
-      // Cloud Functions deployment region (must match functions/index.js)
       functionsRegion: "us-central1",
-      // Default start viewport (Omaha / Council Bluffs / I-80 & I-29 Freight Corridor)
       defaultCenter: { lat: 41.2565, lng: -95.9345 },
       defaultZoom: 11
     };
 
     const CATEGORY_META = {
-      distribution: { label: "Distribution Center", color: "#38bdf8" },
-      warehouse:    { label: "Warehouse",           color: "#22c55e" },
-      trucking:     { label: "Trucking & Carrier",  color: "#f59e0b" },
-      cold_storage: { label: "Cold Storage",        color: "#06b6d4" },
-      cross_dock:   { label: "3PL & Cross-Dock",    color: "#a855f7" },
-      broker:       { label: "Freight Broker",      color: "#f43f5e" }
+      distribution:  { label: "Distribution Center",  color: "#38bdf8" },
+      warehouse:     { label: "Warehouse",            color: "#22c55e" },
+      manufacturing: { label: "Manufacturing Plant",  color: "#f59e0b" },
+      cold_storage:  { label: "Cold Storage & Food",  color: "#06b6d4" },
+      wholesale:     { label: "Wholesale & Supply",   color: "#f43f5e" },
+      cross_dock:    { label: "3PL & Fulfillment",    color: "#a855f7" }
     };
 
     const DARK_MAP_STYLE = [
@@ -1158,9 +1039,6 @@
       { featureType: "water", elementType: "geometry", stylers: [{ color: "#081222" }] }
     ];
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
     const state = {
       user: null,
       authMode: "signin",
@@ -1182,9 +1060,6 @@
       unsubQuota: null
     };
 
-    // =========================================================================
-    // TOAST SYSTEM (Non-Blocking Drop-Down)
-    // =========================================================================
     function showToast(message, type = "info", duration = 3600) {
       const container = document.getElementById("toast-container");
       const el = document.createElement("div");
@@ -1345,7 +1220,7 @@
     }
 
     // =========================================================================
-    // GOOGLE MAPS LOADER & INITIALIZATION
+    // GOOGLE MAPS INIT
     // =========================================================================
     function loadGoogleMapsScript() {
       return new Promise((resolve, reject) => {
@@ -1393,9 +1268,6 @@
       }
     }
 
-    // =========================================================================
-    // CUSTOM SVG MARKERS & CLUSTERING
-    // =========================================================================
     function buildPinSvgString(color, isEnriched, isSaved) {
       const ring = isSaved ? "#fcd34d" : isEnriched ? "#22c55e" : "#ffffff";
       return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40">
@@ -1471,7 +1343,7 @@
     }
 
     // =========================================================================
-    // SEARCH THIS AREA & PAGINATION
+    // SEARCH THIS AREA
     // =========================================================================
     async function runAreaSearch(useNextPage = false) {
       if (!state.map || state.isSearching) return;
@@ -1531,7 +1403,7 @@
         const count = (payload.places || []).length;
         showToast(
           count > 0
-            ? `Loaded ${count} facilities (${state.placesById.size} on map).`
+            ? `Loaded ${count} shippers (${state.placesById.size} on map).`
             : "No matching facilities found in this viewport.",
           count > 0 ? "success" : "info"
         );
@@ -1548,7 +1420,6 @@
     document.getElementById("search-area-btn").addEventListener("click", () => runAreaSearch(false));
     document.getElementById("load-more-btn").addEventListener("click", () => runAreaSearch(true));
 
-    // Jump to location via Geocoder
     document.getElementById("jump-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const query = document.getElementById("jump-input").value.trim();
@@ -1557,22 +1428,17 @@
         const result = await state.geocoder.geocode({ address: query });
         if (result.results && result.results.length > 0) {
           const loc = result.results[0].geometry;
-          if (loc.viewport) {
-            state.map.fitBounds(loc.viewport);
-          } else {
-            state.map.setCenter(loc.location);
-            state.map.setZoom(12);
-          }
+          if (loc.viewport) state.map.fitBounds(loc.viewport);
+          else { state.map.setCenter(loc.location); state.map.setZoom(12); }
           showToast(`Centered on ${result.results[0].formatted_address}`, "info", 2200);
         } else {
           showToast("Location not found.", "warning");
         }
       } catch {
-        showToast("Geocoder lookup failed. Verify Geocoding API or address.", "error");
+        showToast("Geocoder lookup failed. Verify Geocoding API is enabled.", "error");
       }
     });
 
-    // Category pills
     document.getElementById("category-bar").addEventListener("click", (e) => {
       const chip = e.target.closest(".cat-chip");
       if (!chip) return;
@@ -1582,7 +1448,6 @@
       document.getElementById("custom-keyword").value = "";
     });
 
-    // Sidebar Toggle & Tabs
     document.getElementById("toggle-sidebar-btn").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("collapsed");
     });
@@ -1607,7 +1472,7 @@
     document.getElementById("saved-status-filter").addEventListener("change", renderSidebarList);
 
     // =========================================================================
-    // SIDEBAR LIST RENDERING
+    // SIDEBAR LIST
     // =========================================================================
     function renderSidebarList() {
       const container = document.getElementById("list-container");
@@ -1621,7 +1486,7 @@
         });
 
         if (items.length === 0) {
-          container.innerHTML = `<div class="empty-state">No facilities in view yet. Click <strong>Search This Area</strong> on the map.</div>`;
+          container.innerHTML = `<div class="empty-state">No shippers in view yet. Click <strong>Search This Area</strong> on the map.</div>`;
           return;
         }
 
@@ -1651,19 +1516,19 @@
           .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
 
         if (saved.length === 0) {
-          container.innerHTML = `<div class="empty-state">No saved CRM leads match this filter.</div>`;
+          container.innerHTML = `<div class="empty-state">No saved shipper leads match this filter.</div>`;
           return;
         }
 
         container.innerHTML = saved.map((s) => `
           <div class="facility-card ${state.selectedPlaceId === s.placeId ? "selected" : ""}" data-place-id="${escapeHtml(s.placeId)}">
             <div class="card-top">
-              <div class="card-name">${escapeHtml(s.customLabel || "Saved Facility")}</div>
+              <div class="card-name">${escapeHtml(s.customLabel || "Saved Shipper")}</div>
               <span class="pill status-active">${escapeHtml(s.status || "New")}</span>
             </div>
-            <div class="card-addr">${escapeHtml(s.contactName ? "Contact: " + s.contactName : (s.notes || "Click to inspect CRM & enrichment data"))}</div>
+            <div class="card-addr">${escapeHtml(s.contactName ? "Contact: " + s.contactName : (s.notes || "Click to inspect lead & AI intel"))}</div>
             <div class="card-meta">
-              ${s.dotNumber ? `<span class="pill">USDOT ${escapeHtml(s.dotNumber)}</span>` : ""}
+              ${s.equipmentSummary ? `<span class="pill equip">${escapeHtml(s.equipmentSummary)}</span>` : ""}
               ${s.primaryEmail ? `<span class="pill enriched">${escapeHtml(s.primaryEmail)}</span>` : ""}
             </div>
           </div>
@@ -1676,7 +1541,7 @@
     }
 
     // =========================================================================
-    // INSPECTION DRAWER & DEEP ENRICHMENT
+    // INSPECTION DRAWER & GEMINI ENRICHMENT
     // =========================================================================
     async function selectPlace(placeId) {
       state.selectedPlaceId = placeId;
@@ -1687,7 +1552,6 @@
         state.map.panTo({ lat: place.lat, lng: place.lng });
       }
 
-      // Check Firestore enrichment cache immediately on open
       if (!state.enrichmentsById.has(placeId) && db) {
         try {
           const snap = await getDoc(doc(db, "enrichments", placeId));
@@ -1695,7 +1559,7 @@
             state.enrichmentsById.set(placeId, snap.data());
           }
         } catch {
-          // Ignore cache miss errors
+          // Cache miss ignored
         }
       }
 
@@ -1717,20 +1581,19 @@
       const saved = state.savedLeadsById.get(placeId);
       const reviewsData = state.reviewsById.get(placeId);
 
-      const title = place?.name || saved?.customLabel || "Saved Facility";
+      const title = place?.name || saved?.customLabel || "Saved Shipper";
       document.getElementById("drawer-name").textContent = title;
 
       const badges = [];
       if (place?.primaryType) badges.push(`<span class="pill">${escapeHtml(place.primaryType)}</span>`);
       if (place?.openNow === true) badges.push(`<span class="pill enriched">Open Now</span>`);
       if (place?.openNow === false) badges.push(`<span class="pill">Closed</span>`);
-      if (enriched) badges.push(`<span class="pill enriched">Deep Enriched</span>`);
+      if (enriched) badges.push(`<span class="pill enriched">AI Enriched</span>`);
       if (saved) badges.push(`<span class="pill saved">${escapeHtml(saved.status || "Saved")}</span>`);
       document.getElementById("drawer-badges").innerHTML = badges.join("");
 
       const body = document.getElementById("drawer-body");
       body.innerHTML = `
-        <!-- Baseline Google Information -->
         <div class="section-box">
           <div class="section-head">
             <div class="section-title">Facility Overview</div>
@@ -1760,14 +1623,13 @@
             ` : ""}
             <div class="google-attr">Place data via Google Maps</div>
           ` : `
-            <div style="font-size:12px;color:var(--text-secondary);">Opened from saved CRM. Search this area on the map to refresh live Google facility hours and directions.</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Opened from saved leads. Search this area on the map to refresh live hours and directions.</div>
           `}
         </div>
 
-        <!-- Stage 2: Deep Web & FMCSA Enrichment -->
         <div class="section-box">
           <div class="section-head">
-            <div class="section-title">Web &amp; FMCSA Intelligence</div>
+            <div class="section-title">AI Shipper &amp; Load Intel</div>
             <button type="button" id="run-enrich-btn" class="btn btn-primary btn-sm">
               ${enriched ? "Refresh Scan" : "Deep Enrich"}
             </button>
@@ -1775,37 +1637,35 @@
           <div id="enrichment-content">
             ${enriched ? renderEnrichmentHtml(enriched) : `
               <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
-                Runs your backend crawler across the company website, queries FMCSA DOT/MC registries, and checks web fallbacks for dispatch/receiving phones, backup lines, and emails.
+                Crawls the shipper's website and runs Gemini Google Search to uncover backup shipping/receiving lines, logistics emails, likely trailer equipment, carrier portals, and active freight opportunity signals.
               </div>
             `}
           </div>
         </div>
 
-        <!-- Optional On-Demand Driver Reviews -->
         ${place ? `
           <div class="section-box">
             <div class="section-head">
-              <div class="section-title">Driver &amp; Facility Reviews ${place.rating ? `(${place.rating} / ${place.userRatingCount || 0})` : ""}</div>
+              <div class="section-title">Driver &amp; Dock Reviews ${place.rating ? `(${place.rating} / ${place.userRatingCount || 0})` : ""}</div>
               <button type="button" id="load-reviews-btn" class="btn btn-secondary btn-sm">
                 ${reviewsData ? "Loaded" : "Load Reviews"}
               </button>
             </div>
             <div id="reviews-content">
               ${reviewsData ? renderReviewsHtml(reviewsData) : `
-                <div style="font-size:12px;color:var(--text-secondary);">Loaded on-demand to keep map search costs low. Useful for checking dock procedures and lumper notes.</div>
+                <div style="font-size:12px;color:var(--text-secondary);">Loaded on-demand to keep search costs low. Useful for checking receiving hours, wait times, and overnight parking notes.</div>
               `}
             </div>
           </div>
         ` : ""}
 
-        <!-- Personal CRM Workspace -->
         <div class="section-box">
           <div class="section-head">
-            <div class="section-title">CRM Tracking</div>
+            <div class="section-title">Lead Tracker</div>
             ${saved ? `<button type="button" id="delete-lead-btn" class="btn btn-danger btn-sm">Remove</button>` : ""}
           </div>
           <div class="field-group">
-            <label class="field-label" for="crm-label">Your Lead Label</label>
+            <label class="field-label" for="crm-label">Shipper Label</label>
             <input class="input" id="crm-label" type="text" value="${escapeHtml(saved?.customLabel || title)}" />
           </div>
           <div class="field-group">
@@ -1817,54 +1677,61 @@
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="crm-contact">Contact Name / Title</label>
-            <input class="input" id="crm-contact" type="text" value="${escapeHtml(saved?.contactName || "")}" placeholder="e.g. Jane Doe - Receiving Manager" />
+            <label class="field-label" for="crm-contact">Shipping / Traffic Contact</label>
+            <input class="input" id="crm-contact" type="text" value="${escapeHtml(saved?.contactName || "")}" placeholder="e.g. Jane Doe - Traffic Manager" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="crm-notes">Notes (Gate codes, dock hours, follow-ups)</label>
+            <label class="field-label" for="crm-notes">Notes (Lanes, rates, gate hours, follow-ups)</label>
             <textarea class="textarea" id="crm-notes" placeholder="Add private notes...">${escapeHtml(saved?.notes || "")}</textarea>
           </div>
           <button type="button" id="save-lead-btn" class="btn btn-success btn-full">
-            ${saved ? "Update Saved Lead" : "Save to CRM"}
+            ${saved ? "Update Saved Lead" : "Save Lead"}
           </button>
         </div>
       `;
 
-      // Bind copy buttons
       body.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.label));
       });
 
-      // Bind Deep Enrich
       const enrichBtn = document.getElementById("run-enrich-btn");
-      if (enrichBtn) {
-        enrichBtn.addEventListener("click", () => triggerDeepEnrich(placeId, Boolean(enriched)));
-      }
+      if (enrichBtn) enrichBtn.addEventListener("click", () => triggerDeepEnrich(placeId, Boolean(enriched)));
 
-      // Bind Reviews
       const revBtn = document.getElementById("load-reviews-btn");
-      if (revBtn && !reviewsData) {
-        revBtn.addEventListener("click", () => triggerLoadReviews(placeId));
-      }
+      if (revBtn && !reviewsData) revBtn.addEventListener("click", () => triggerLoadReviews(placeId));
 
-      // Bind CRM Save / Remove
       document.getElementById("save-lead-btn").addEventListener("click", () => saveCrmLead(placeId));
       const delBtn = document.getElementById("delete-lead-btn");
-      if (delBtn) {
-        delBtn.addEventListener("click", () => deleteCrmLead(placeId));
-      }
+      if (delBtn) delBtn.addEventListener("click", () => deleteCrmLead(placeId));
     }
 
     function renderEnrichmentHtml(data) {
       const phones = data.phones || [];
       const emails = data.emails || [];
-      const portals = data.dockPortals || [];
-      const fmcsa = data.fmcsa || null;
+      const equipment = data.equipmentTypes || [];
+      const signals = data.opportunitySignals || [];
+      const decisionMakers = data.decisionMakers || [];
+      const portals = data.carrierPortals || [];
+      const webSources = data.webSources || [];
 
       return `
-        ${data.summary ? `<p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px;">${escapeHtml(data.summary)}</p>` : ""}
+        ${data.summary ? `<p style="font-size:12px;color:var(--text-primary);line-height:1.5;margin-bottom:8px;">${escapeHtml(data.summary)}</p>` : ""}
 
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin:8px 0 6px;">Backup &amp; Department Phones (${phones.length})</div>
+        ${equipment.length ? `
+          <div class="sub-label">Likely Freight Equipment</div>
+          <div class="card-meta" style="margin-bottom:8px;">
+            ${equipment.map((eq) => `<span class="pill equip">${escapeHtml(eq)}</span>`).join("")}
+          </div>
+        ` : ""}
+
+        ${signals.length ? `
+          <div class="sub-label">Load &amp; Opportunity Signals</div>
+          <ul class="signal-list">
+            ${signals.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ul>
+        ` : ""}
+
+        <div class="sub-label">Backup &amp; Department Phones (${phones.length})</div>
         ${phones.length ? phones.map((p) => `
           <div class="contact-item">
             <div>
@@ -1875,9 +1742,9 @@
               <button class="btn btn-secondary btn-sm copy-btn" data-copy="${escapeHtml(p.number)}" data-label="Phone">Copy</button>
             </div>
           </div>
-        `).join("") : `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">No additional phone numbers found.</div>`}
+        `).join("") : `<div style="font-size:12px;color:var(--text-muted);">No additional phone numbers found.</div>`}
 
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin:12px 0 6px;">Email Addresses (${emails.length})</div>
+        <div class="sub-label">Email Addresses (${emails.length})</div>
         ${emails.length ? emails.map((e) => `
           <div class="contact-item">
             <div style="min-width:0;">
@@ -1888,22 +1755,30 @@
               <button class="btn btn-secondary btn-sm copy-btn" data-copy="${escapeHtml(e.address)}" data-label="Email">Copy</button>
             </div>
           </div>
-        `).join("") : `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">No public email addresses discovered.</div>`}
+        `).join("") : `<div style="font-size:12px;color:var(--text-muted);">No public email addresses discovered.</div>`}
 
-        ${fmcsa ? `
-          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin:12px 0 6px;">FMCSA Carrier Record</div>
-          <div style="font-size:12px;font-weight:600;">${escapeHtml(fmcsa.legalName || fmcsa.dbaName || "")}</div>
-          <div class="fmcsa-grid">
-            <div class="fmcsa-stat"><div class="fmcsa-stat-label">USDOT</div><div class="fmcsa-stat-val">${escapeHtml(fmcsa.dotNumber || "--")}</div></div>
-            <div class="fmcsa-stat"><div class="fmcsa-stat-label">Authority</div><div class="fmcsa-stat-val">${escapeHtml(fmcsa.status || "--")}</div></div>
-            <div class="fmcsa-stat"><div class="fmcsa-stat-label">Power Units</div><div class="fmcsa-stat-val">${escapeHtml(fmcsa.powerUnits ?? "--")}</div></div>
-            <div class="fmcsa-stat"><div class="fmcsa-stat-label">Drivers</div><div class="fmcsa-stat-val">${escapeHtml(fmcsa.drivers ?? "--")}</div></div>
-          </div>
+        ${decisionMakers.length ? `
+          <div class="sub-label">Public Logistics Roles / Contacts</div>
+          ${decisionMakers.map((dm) => `
+            <div class="contact-item">
+              <div>
+                <div class="contact-main">${escapeHtml(dm.name || dm.title || "Logistics Contact")}</div>
+                <div class="contact-sub">${escapeHtml(dm.title || "")}${dm.notes ? " — " + escapeHtml(dm.notes) : ""}</div>
+              </div>
+            </div>
+          `).join("")}
         ` : ""}
 
         ${portals.length ? `
-          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin:12px 0 6px;">Scheduling / Links</div>
-          ${portals.map((l) => `<div style="font-size:12px;margin-bottom:4px;"><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" style="color:var(--accent);">${escapeHtml(l.label || l.url)}</a></div>`).join("")}
+          <div class="sub-label">Carrier Onboarding &amp; Dock Portals</div>
+          ${portals.map((l) => `<div style="font-size:12px;margin-bottom:5px;"><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" style="color:var(--accent);">${escapeHtml(l.label || l.url)}</a></div>`).join("")}
+        ` : ""}
+
+        ${webSources.length ? `
+          <div class="sub-label">Verified Web Sources</div>
+          <div>
+            ${webSources.map((s) => `<a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title || s.url)}</a>`).join("")}
+          </div>
         ` : ""}
 
         <div class="card-meta" style="margin-top:10px;">
@@ -1915,12 +1790,12 @@
     function renderReviewsHtml(data) {
       const reviews = data.reviews || [];
       if (!reviews.length) {
-        return `<div style="font-size:12px;color:var(--text-muted);">No reviews available for this location.</div>`;
+        return `<div style="font-size:12px;color:var(--text-muted);">No reviews available for this facility.</div>`;
       }
       return reviews.map((r) => `
         <div class="review-card">
           <div class="review-head">
-            <span>${escapeHtml(r.author || "Driver")}</span>
+            <span>${escapeHtml(r.author || "Reviewer")}</span>
             <span>${escapeHtml(r.rating)}/5 &middot; ${escapeHtml(r.relativeTime || "")}</span>
           </div>
           <div>${escapeHtml(r.text || "")}</div>
@@ -1934,7 +1809,7 @@
       const saved = state.savedLeadsById.get(placeId);
 
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> Scanning...`;
+      btn.innerHTML = `<span class="spinner"></span> Researching...`;
 
       try {
         const res = await fnEnrichFacility({
@@ -1952,7 +1827,7 @@
         rebuildMapMarkers();
         renderSidebarList();
         renderDrawer(placeId);
-        showToast(payload.cached ? "Loaded cached enrichment data." : "Deep enrichment complete.", "success");
+        showToast(payload.cached ? "Loaded cached shipper intel." : "AI shipper scan complete.", "success");
       } catch (err) {
         showToast(err.message || "Enrichment failed.", "error", 5000);
         btn.disabled = false;
@@ -1975,9 +1850,6 @@
       }
     }
 
-    // =========================================================================
-    // CRM SAVE / DELETE / CSV EXPORT (ToS-Compliant Independent Fields Only)
-    // =========================================================================
     async function saveCrmLead(placeId) {
       if (!state.user) return;
       const enriched = state.enrichmentsById.get(placeId);
@@ -1985,11 +1857,11 @@
 
       const docData = {
         placeId,
-        customLabel: document.getElementById("crm-label").value.trim() || "Saved Facility",
+        customLabel: document.getElementById("crm-label").value.trim() || "Saved Shipper",
         status: document.getElementById("crm-status").value,
         contactName: document.getElementById("crm-contact").value.trim(),
         notes: document.getElementById("crm-notes").value.trim(),
-        dotNumber: enriched?.fmcsa?.dotNumber || existing?.dotNumber || "",
+        equipmentSummary: (enriched?.equipmentTypes || []).join(" / ") || existing?.equipmentSummary || "",
         primaryEmail: enriched?.emails?.[0]?.address || existing?.primaryEmail || "",
         backupPhone: enriched?.phones?.[0]?.number || existing?.backupPhone || "",
         savedAt: existing?.savedAt || serverTimestamp(),
@@ -1999,7 +1871,7 @@
       try {
         await setDoc(doc(db, "users", state.user.uid, "saved_leads", placeId), docData, { merge: true });
         rebuildMapMarkers();
-        showToast("Lead saved to CRM.", "success");
+        showToast("Lead saved.", "success");
       } catch (err) {
         showToast(err.message || "Could not save lead.", "error");
       }
@@ -2010,7 +1882,7 @@
       try {
         await deleteDoc(doc(db, "users", state.user.uid, "saved_leads", placeId));
         rebuildMapMarkers();
-        showToast("Lead removed from CRM.", "info");
+        showToast("Lead removed.", "info");
       } catch (err) {
         showToast(err.message || "Could not delete lead.", "error");
       }
@@ -2022,20 +1894,20 @@
         showToast("No saved leads to export.", "warning");
         return;
       }
-      const headers = ["Place ID", "Label", "Status", "Contact Name", "Backup Phone", "Email", "USDOT", "Notes"];
+      const headers = ["Place ID", "Shipper Label", "Status", "Contact Name", "Backup Phone", "Email", "Equipment", "Notes"];
       const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const rows = leads.map((l) => [
-        l.placeId, l.customLabel, l.status, l.contactName, l.backupPhone, l.primaryEmail, l.dotNumber, l.notes
+        l.placeId, l.customLabel, l.status, l.contactName, l.backupPhone, l.primaryEmail, l.equipmentSummary, l.notes
       ].map(csvEscape).join(","));
 
       const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `freightscout-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `freightscout-shippers-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`Exported ${leads.length} CRM leads.`, "success");
+      showToast(`Exported ${leads.length} shipper leads.`, "success");
     });
   </script>
 </body>
