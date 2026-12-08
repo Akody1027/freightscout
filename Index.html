@@ -986,6 +986,7 @@
       getFunctions,
       httpsCallable
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+
     import {
       initializeAppCheck,
       ReCaptchaEnterpriseProvider
@@ -993,47 +994,30 @@
 
 
 
-
-
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyB20oqBTJhFnAQ2tfs9wuLkrF208mAkIfQ",
-  authDomain: "freightscout.firebaseapp.com",
-  projectId: "freightscout",
-  storageBucket: "freightscout.firebasestorage.app",
-  messagingSenderId: "894918535683",
-  appId: "1:894918535683:web:92980b405ea5168c42bc36",
-  measurementId: "G-MMWBS6P9YC"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-
-
-
     
- 
-
-
-      
-      // Your FreightScout Frontend Map Key (Maps JS API + Geocoding API)
-      googleMapsApiKey: "PASTE_FRONTEND_MAPS_API_KEY",
-      // Optional Dark Mode Map ID (leave "" to use built-in dark style)
+    
+    const APP_CONFIG = {
+      firebaseConfig: {
+        apiKey: "AIzaSyCV1xWsy6CfR_MsHMTwYsrbx6TUugVjJZM",
+        authDomain: "freightscout-517020.firebaseapp.com",
+        projectId: "freightscout-517020",
+        storageBucket: "freightscout-517020.firebasestorage.app",
+        messagingSenderId: "255011786750",
+        appId: "1:255011786750:web:ea4cb8dd3a1d7842ccbaaf"
+      },
+      googleMapsApiKey: "AIzaSyDietW5RyYLrh3_hU6GiaXP8dxpleSUJcQ",
       googleMapId: "",
-      // Optional reCAPTCHA Enterprise Site Key after enabling App Check
       appCheckSiteKey: "",
-      functionsRegion: "us-central1",
+      backendUrl: "https://freightscout-api-255011786750.us-central1.run.app",
       defaultCenter: { lat: 41.2565, lng: -95.9345 },
       defaultZoom: 11
     };
+    
+    
+    
+    
+    
+    
 
     const CATEGORY_META = {
       distribution:  { label: "Distribution Center",  color: "#38bdf8" },
@@ -1134,9 +1118,9 @@ const analytics = getAnalytics(app);
 
     if (configMissing) {
       document.getElementById("auth-gate").classList.add("hidden");
-      document.getElementById("setup-warning").classList.remove("hidden");
+      document.getElementById("setup-warning").classList.remove("hidden"); 
     } else {
-      app = initializeApp(APP_CONFIG.firebaseConfig);
+      app = initializeApp(APP_CONFIG.firebaseConfig); 
       if (APP_CONFIG.appCheckSiteKey) {
         initializeAppCheck(app, {
           provider: new ReCaptchaEnterpriseProvider(APP_CONFIG.appCheckSiteKey),
@@ -1145,10 +1129,35 @@ const analytics = getAnalytics(app);
       }
       auth = getAuth(app);
       db = getFirestore(app);
-      functions = getFunctions(app, APP_CONFIG.functionsRegion);
-      fnSearchFacilities = httpsCallable(functions, "searchFacilities");
-      fnEnrichFacility = httpsCallable(functions, "enrichFacility");
-      fnGetReviews = httpsCallable(functions, "getFacilityReviews");
+      
+      
+      const callBackend = async (action, payload) => {
+        if (!APP_CONFIG.backendUrl || APP_CONFIG.backendUrl.startsWith("PASTE_")) {
+          throw new Error("Paste your Cloud Run URL into APP_CONFIG.backendUrl first.");
+        }
+        const currentUser = auth.currentUser;
+        if (!currentUser) throw new Error("Sign in required.");
+        const idToken = await currentUser.getIdToken();
+        const res = await fetch(APP_CONFIG.backendUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ action, ...payload })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(json.error || `Backend request failed (${res.status}).`);
+        }
+        return { data: json };
+      };
+      fnSearchFacilities = (payload) => callBackend("search", payload);
+      fnEnrichFacility = (payload) => callBackend("enrich", payload);
+      fnGetReviews = (payload) => callBackend("reviews", payload);
+      
+      
+ 
     }
 
     // =========================================================================
