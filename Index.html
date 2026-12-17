@@ -2398,17 +2398,7 @@
                   cachedDoc.opportunitySignals?.length
               );
 
-
-
-
-
-
-
-
-
-
-
-
+              if ((cachedDoc.schemaVersion || 0) >= 3 && hasContent) {
                 state.enrichmentsById.set(placeId, cachedDoc);
               }
             }
