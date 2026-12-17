@@ -2397,7 +2397,18 @@
                   cachedDoc.decisionMakers?.length ||
                   cachedDoc.opportunitySignals?.length
               );
-              if ((cachedDoc.schemaVersion || 0) >= 2 && hasContent) {
+
+
+
+
+
+
+
+
+
+
+
+
                 state.enrichmentsById.set(placeId, cachedDoc);
               }
             }
@@ -2549,18 +2560,18 @@
             `
             }
           </div>
-          
-          
+
+
                     ${renderQuickLaunchersHtml(
                       title,
                       place?.address || "",
                       enriched?.parentCompany || ""
                     )}
 
-          
-          
-          
-          
+
+
+
+
         </div>
 
         ${
@@ -2678,8 +2689,8 @@
               )}</p>`
             : ""
         }
-        
-        
+
+
                 ${
                   data.parentCompany
                     ? `
@@ -2711,9 +2722,9 @@
             : ""
         }
 
-        
-        
-        
+
+
+
 
         ${
           equipment.length
@@ -2798,8 +2809,8 @@
                 .join("")
             : `<div style="font-size:12px;color:var(--text-muted);">No public email addresses discovered.</div>`
         }
-        
-        
+
+
                 ${
                   data.emailPattern
                     ? `
@@ -2820,9 +2831,9 @@
                     : ""
                 }
 
-        
-        
-        
+
+
+
 
         ${
           decisionMakers.length
